@@ -1,0 +1,1055 @@
+<!DOCTYPE html>
+<!-- saved from url=(0064)file:///Users/renedamianmercado/Downloads/cobra_coin_live_2.html -->
+<html lang="es"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>COBRA COIN · En vivo · CAMPEONES</title>
+<link rel="preconnect" href="https://fonts.googleapis.com/">
+<link href="./COBRA COIN · En vivo · CAMPEONES_files/css2" rel="stylesheet">
+
+<!-- Firebase (se carga desde el navegador de cada persona, no requiere que tú instales nada) -->
+<script src="./COBRA COIN · En vivo · CAMPEONES_files/firebase-app-compat.js"></script>
+<script src="./COBRA COIN · En vivo · CAMPEONES_files/firebase-firestore-compat.js"></script>
+
+<style>
+  :root{
+    --bg: #fbf7ec;
+    --surface: #ffffff;
+    --surface-2: #fff4d9;
+    --line: #ecdfc0;
+    --gold: #c8850a;
+    --gold-bright: #f2ab1d;
+    --gold-dim: #f2ab1d;
+    --jade: #12875a;
+    --jade-bright: #1fae76;
+    --jade-dim: #1fae76;
+    --coral: #e5572f;
+    --coral-bright: #ff7a4d;
+    --viper: #e5572f;
+    --bone: #241f14;
+    --muted: #8a7f61;
+    --shadow: rgba(200,133,10,0.14);
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background: var(--bg);
+    background-image:
+      radial-gradient(circle at 8% 4%, rgba(242,171,29,0.14), transparent 32%),
+      radial-gradient(circle at 95% 12%, rgba(31,174,118,0.12), transparent 30%),
+      radial-gradient(circle at 50% 100%, rgba(255,122,77,0.10), transparent 40%);
+    background-attachment: fixed;
+    color: var(--bone);
+    font-family:'Inter',sans-serif;
+    min-height:100vh;
+  }
+  .wrap{position:relative; z-index:1; max-width:1180px; margin:0 auto; padding:18px 16px 60px;}
+
+  .marquee{
+    display:flex; align-items:center; justify-content:space-between; gap:12px;
+    padding:16px 20px; border:1px solid var(--line); border-radius:16px;
+    background: var(--surface);
+    margin-bottom:18px; flex-wrap:wrap; position:relative; overflow:hidden;
+    box-shadow: 0 6px 20px var(--shadow);
+  }
+  .marquee::before{
+    content:''; position:absolute; top:0; left:0; right:0; height:5px;
+    background: linear-gradient(90deg, var(--gold-bright), var(--jade-bright), var(--coral-bright));
+  }
+  .brand{display:flex; align-items:center; gap:12px;}
+  .brand h1{
+    font-family:'Bebas Neue',sans-serif; letter-spacing:2px; font-size:28px; margin:0; color:var(--gold);
+  }
+  .brand small{display:block; font-size:11px; letter-spacing:2px; color:var(--muted); margin-top:-2px;}
+  .coin-badge{
+    width:44px;height:44px;border-radius:50%;
+    background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Bebas Neue',sans-serif; color:#3a2600; font-size:19px;
+    box-shadow: 0 4px 10px rgba(200,133,10,0.35);
+  }
+  .stat{font-family:'JetBrains Mono',monospace; text-align:right;}
+  .stat .num{font-size:22px; font-weight:800; color:var(--jade);}
+  .stat .lbl{font-size:10px; letter-spacing:1.5px; color:var(--muted); text-transform:uppercase;}
+
+  .conn-dot{display:inline-flex; align-items:center; gap:6px; font-size:11px; color:var(--muted); font-weight:700;}
+  .conn-dot .dot{width:8px; height:8px; border-radius:50%; background:var(--muted);}
+  .conn-dot.live .dot{background:var(--jade-bright); box-shadow:0 0 0 3px rgba(31,174,118,0.2);}
+  .conn-dot.down .dot{background:var(--coral-bright); box-shadow:0 0 0 3px rgba(255,122,77,0.2);}
+
+  .role-grid{display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:8px;}
+  @media (max-width:640px){.role-grid{grid-template-columns:1fr;}}
+  .role-card{
+    border:2px solid var(--line); border-radius:18px; padding:26px 20px;
+    background: var(--surface);
+    cursor:pointer; transition:transform .15s ease, border-color .15s ease, box-shadow .15s ease;
+    box-shadow: 0 4px 14px var(--shadow);
+  }
+  .role-card:hover{transform:translateY(-4px) scale(1.01); border-color:var(--gold-bright); box-shadow:0 10px 24px var(--shadow);}
+  .role-card h2{font-family:'Bebas Neue',sans-serif; letter-spacing:1.5px; font-size:27px; margin:6px 0 6px; color:var(--bone);}
+  .role-card p{color:var(--muted); font-size:14px; line-height:1.5; margin:0;}
+  .role-card .tag{
+    display:inline-block; font-size:11px; letter-spacing:1.5px; text-transform:uppercase; font-weight:700;
+    color:#ffffff; background:var(--jade-bright); padding:4px 11px; border-radius:20px; margin-bottom:10px;
+  }
+
+  .card{
+    border:2px solid var(--line); border-radius:16px; padding:18px;
+    background: var(--surface);
+    margin-bottom:16px;
+    box-shadow: 0 3px 12px var(--shadow);
+  }
+  .card h3{
+    font-family:'Bebas Neue',sans-serif; letter-spacing:1.5px; font-size:20px; margin:0 0 12px; color:var(--gold);
+  }
+  .row{display:flex; gap:10px; flex-wrap:wrap; align-items:center;}
+  label{font-size:11px; letter-spacing:1px; text-transform:uppercase; color:var(--muted); display:block; margin-bottom:5px;}
+  select, input, textarea{
+    background:#fbfaf7; border:1px solid var(--line); color:var(--bone); border-radius:6px;
+    padding:9px 10px; font-family:'Inter',sans-serif; font-size:14px; width:100%;
+  }
+  select:focus, input:focus, textarea:focus{outline:none; border-color:var(--gold-dim);}
+  .field{flex:1; min-width:150px;}
+  button{
+    font-family:'Inter',sans-serif; font-weight:800; font-size:13px; letter-spacing:.3px;
+    border-radius:999px; border:2px solid var(--line); padding:11px 20px; cursor:pointer;
+    transition:transform .12s ease, box-shadow .15s ease; background:var(--surface-2);
+  }
+  button:active{transform:scale(0.96);}
+  .btn-gold{background:linear-gradient(135deg,var(--gold-bright),var(--gold)); color:#3a2600; border-color:transparent; box-shadow:0 4px 12px rgba(200,133,10,0.35);}
+  .btn-jade{background:linear-gradient(135deg,var(--jade-bright),var(--jade)); color:#ffffff; border-color:transparent; box-shadow:0 4px 12px rgba(18,135,90,0.35);}
+  .btn-ghost{background:transparent; border:2px solid var(--line); color:var(--muted);}
+  .btn-viper{background:linear-gradient(135deg,var(--coral-bright),var(--coral)); color:#ffffff; border-color:transparent; box-shadow:0 4px 12px rgba(229,87,47,0.3);}
+  button:hover{box-shadow:0 6px 16px rgba(0,0,0,0.15); transform:translateY(-2px) scale(1.02);}
+  button:disabled{opacity:0.4; cursor:not-allowed; box-shadow:none; transform:none;}
+
+  .tabs{display:flex; gap:8px; margin-bottom:14px; flex-wrap:wrap;}
+  .tab{
+    padding:9px 16px; border-radius:999px; font-size:12px; letter-spacing:1px; text-transform:uppercase; font-weight:700;
+    border:2px solid var(--line); color:var(--muted); cursor:pointer; background:var(--surface); transition:all .15s ease;
+  }
+  .tab.active{background:linear-gradient(135deg,var(--gold-bright),var(--gold)); color:#3a2600; border-color:transparent; box-shadow:0 4px 12px rgba(200,133,10,0.35);}
+
+  .p-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:10px;}
+  .p-item{
+    border:1px solid var(--line); border-radius:8px; padding:10px 12px; background:var(--surface-2);
+    display:flex; justify-content:space-between; align-items:center; gap:8px;
+  }
+  .p-item input.name-edit{background:transparent; border:none; color:var(--bone); font-size:14px; font-weight:700; padding:2px 0; width:auto;}
+  .p-item .bal{font-family:'JetBrains Mono',monospace; font-weight:700; color:var(--gold); font-size:15px; white-space:nowrap;}
+  .p-item .mini{display:flex; gap:4px;}
+  .p-item .mini button{padding:3px 8px; font-size:14px; line-height:1;}
+
+  .podio{display:flex; gap:10px; align-items:end; margin-bottom:18px; flex-wrap:wrap;}
+  .podio-card{
+    flex:1; min-width:140px; border-radius:16px; padding:18px 12px; text-align:center;
+    border:2px solid var(--line); box-shadow:0 4px 14px var(--shadow);
+  }
+  .podio-card.p1{border-color:transparent; background:linear-gradient(160deg,#fff3d6,#ffe4a3); order:2; transform:scale(1.05);}
+  .podio-card.p2{border-color:transparent; background:linear-gradient(160deg,#f2f2f0,#dcdcd8); order:1;}
+  .podio-card.p3{border-color:transparent; background:linear-gradient(160deg,#ffe3d6,#ffc4a8); order:3;}
+  .podio-card .medal{font-size:28px; display:block; margin-bottom:2px;}
+  .podio-card .rank-label{font-size:11px; letter-spacing:1.5px; text-transform:uppercase; color:var(--muted); font-weight:700;}
+  .podio-card .p-name{font-weight:800; font-size:15px; margin:6px 0 2px; color:var(--bone);}
+  .podio-card .p-bal{font-family:'JetBrains Mono',monospace; font-size:23px; font-weight:800; color:var(--jade);}
+
+  .board-row{display:flex; align-items:center; gap:12px; padding:10px 8px; border-bottom:1px solid var(--line);}
+  .board-row:last-child{border-bottom:none;}
+  .rank{font-family:'Bebas Neue',sans-serif; font-size:20px; width:30px; color:var(--muted);}
+  .board-name{flex:1; font-weight:800; color:var(--bone); font-size:15px;}
+  .board-bal{font-family:'JetBrains Mono',monospace; font-weight:700; color:var(--gold);}
+  .bar-track{height:5px; background:var(--surface-2); border-radius:3px; overflow:hidden; margin-top:5px;}
+  .bar-fill{height:100%; background:linear-gradient(90deg,var(--jade),var(--gold));}
+
+  .ledger{max-height:340px; overflow-y:auto;}
+  .tx{display:flex; justify-content:space-between; gap:10px; padding:9px 4px; border-bottom:1px solid var(--line); font-size:13px;}
+  .tx:last-child{border-bottom:none;}
+  .tx .desc{color:var(--bone);}
+  .tx .desc b{color:var(--gold);}
+  .tx .when{color:var(--muted); font-size:11px; white-space:nowrap;}
+  .tx .amt{font-family:'JetBrains Mono',monospace; font-weight:700; white-space:nowrap;}
+  .amt.pos{color:var(--jade);}
+  .amt.neg{color:var(--viper);}
+
+  .store-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:10px;}
+  .store-item{border:1px solid var(--line); border-radius:8px; padding:10px 12px; background:var(--surface-2);}
+  .store-item .s-name{font-weight:700; font-size:14px; margin-bottom:2px;}
+  .store-item .s-meta{font-size:12px; color:var(--muted); margin-bottom:8px;}
+  .store-item-big{
+    border:2px solid var(--line); border-radius:16px; padding:16px; background:var(--surface);
+    box-shadow:0 3px 12px var(--shadow); margin-bottom:12px;
+  }
+  .store-item-big .s-name{font-weight:800; font-size:16px; margin-bottom:2px;}
+  .store-item-big .s-meta{font-size:13px; color:var(--muted); margin-bottom:10px;}
+
+  .balance-hero{text-align:center; padding:26px 10px 18px;}
+  .balance-hero .amount{font-family:'JetBrains Mono',monospace; font-size:52px; font-weight:800; color:var(--jade);}
+  .balance-hero .label{color:var(--muted); letter-spacing:2px; text-transform:uppercase; font-size:12px; margin-top:4px;}
+
+  .pin-boxes{display:flex; gap:8px; justify-content:center; margin:10px 0;}
+  .pin-boxes input{
+    width:52px; height:56px; text-align:center; font-size:22px; font-weight:800;
+    font-family:'JetBrains Mono',monospace;
+  }
+
+  .toast{
+    position:fixed; bottom:18px; left:50%; transform:translateX(-50%);
+    background:var(--gold); color:#241a03; padding:10px 18px; border-radius:8px; font-weight:700; font-size:13px;
+    box-shadow:0 8px 20px var(--shadow); z-index:50; opacity:0; pointer-events:none; transition:opacity .2s ease, bottom .2s ease;
+    max-width:90vw; text-align:center;
+  }
+  .toast.show{opacity:1; bottom:28px;}
+  .backlink{color:var(--muted); font-size:12px; cursor:pointer; text-decoration:underline; margin-bottom:14px; display:inline-block;}
+  .hint{font-size:12px; color:var(--muted); margin-top:8px; line-height:1.5;}
+  .empty{color:var(--muted); font-size:13px; padding:14px 4px;}
+  .setup-box{max-width:640px; margin:60px auto; padding:24px;}
+  .setup-box pre{background:#1c1a15; color:#e9e7e1; padding:14px; border-radius:10px; font-size:12px; overflow-x:auto;}
+</style>
+</head>
+<body>
+<div class="wrap" id="app">
+    
+  <div class="marquee">
+    <div class="brand">
+      <div class="coin-badge">¢</div>
+      <div><h1>COBRA COIN</h1><small>Jesus Alberto Gomez Martinez</small></div>
+    </div>
+    <div style="display:flex; align-items:center; gap:16px; flex-wrap:wrap;">
+      <div class="conn-dot live"><span class="dot"></span>En vivo</div>
+      <div class="stat">
+        <div class="num">¢1700</div>
+        <div class="lbl">En circulación</div>
+      </div>
+    </div>
+  </div>
+    <span class="backlink" id="back-select">← Salir</span>
+    <div class="tabs">
+      <div class="tab " data-ptab="saldo">Mi saldo</div>
+      <div class="tab active" data-ptab="tienda">Tienda</div>
+      <div class="tab " data-ptab="historial">Mis movimientos</div>
+    </div>
+    
+    
+      <div class="card">
+        <h3>🛍️ Canjea tus Cobra Coins</h3>
+        
+          <div class="store-item-big">
+            <div class="s-name">Salida temprano (1 día)</div>
+            <div class="s-meta">¢30 · 6 disponibles</div>
+            <button class="btn-jade" data-buy="1" style="width:100%;">
+              Comprar
+            </button>
+          </div>
+        
+          <div class="store-item-big">
+            <div class="s-name">Home office 1 día</div>
+            <div class="s-meta">¢25 · 10 disponibles</div>
+            <button class="btn-jade" data-buy="2" style="width:100%;">
+              Comprar
+            </button>
+          </div>
+        
+          <div class="store-item-big">
+            <div class="s-name">Vale de comida</div>
+            <div class="s-meta">¢15 · 20 disponibles</div>
+            <button class="btn-jade" data-buy="3" style="width:100%;">
+              Comprar
+            </button>
+          </div>
+        
+          <div class="store-item-big">
+            <div class="s-name">Reconocimiento en junta general</div>
+            <div class="s-meta">¢20 · 34 disponibles</div>
+            <button class="btn-jade" data-buy="4" style="width:100%;">
+              Comprar
+            </button>
+          </div>
+        
+          <div class="store-item-big">
+            <div class="s-name">Día libre adicional</div>
+            <div class="s-meta">¢50 · 4 disponibles</div>
+            <button class="btn-jade" data-buy="5" style="width:100%;">
+              Comprar
+            </button>
+          </div>
+        
+          <div class="store-item-big">
+            <div class="s-name">Kit / playera Cobra Coin</div>
+            <div class="s-meta">¢35 · 10 disponibles</div>
+            <button class="btn-jade" data-buy="6" style="width:100%;">
+              Comprar
+            </button>
+          </div>
+        
+      </div>
+    
+    
+  </div>
+<div class="toast" id="toast">Banco reiniciado en la nube.</div>
+
+<script>
+/* ============================================================
+   PASO 1 (para René): pega aquí los datos de tu proyecto Firebase.
+   Instrucciones completas al final del mensaje donde te compartí este archivo.
+   Estos valores NO son secretos, es seguro dejarlos visibles en el archivo.
+   ============================================================ */
+const firebaseConfig = {
+  apiKey: "AIzaSyAsViZx8yMFB04Bj0n5VjtnBA_XyUEzoIc",
+  authDomain: "shark-tank-f7bc4.firebaseapp.com",
+  projectId: "shark-tank-f7bc4",
+  storageBucket: "shark-tank-f7bc4.firebasestorage.app",
+  messagingSenderId: "720820180500",
+  appId: "1:720820180500:web:71ff4349c107ca6275b901"
+};
+
+/* PASO 2: cambia este PIN antes de la sesión. Solo quien lo sepa puede entrar como Banco. */
+const OPERATOR_PIN = "2026";
+
+const START_BALANCE = 50;
+const NAMES = [
+  "Jose de Jesus Gutierrez Sanchez","Jesus Alberto Gomez Martinez","Luis Enrique Raya Garcia",
+  "Cristian Santiago Garcia","Roberto Pacheco Bernal","Eugenio Galicia Yañez","Anayeli Lopez Camacho",
+  "Rey David Perez Garcia","Oscar Galicia Lozano","Cesar Alejandro Barcenas Lopez","Danya Gicela Gutierrez Valverde",
+  "Cesar Garcia Rivera","Ignacio Rodolfo Montoya Castro","Luis Humberto Ortiz Cruz","Alicia Perez Rubio",
+  "Maria del Rosario Cornejo Flores","Felix Cuellar Garcia","Oscar Leonel Alfaro Hernandez","Rodrigo Daniel Diaz Moreno",
+  "Liliana Elizabeth Flores Florencio","Arturo Guzman Campos","Jose Manuel Vega Aguilar","Julian de Jesus Flores Aguilar",
+  "Jovanny Vazquez Moreno","Karen Ramirez Perez","Victor Hugo Martinez Acosta","Axel Yael Vazquez Valenzuela",
+  "Manolo Sanchez Torres","Jose Agustin Encarnacion Parra","Francisco Manuel Alberto Hernandez","Edgar Martinez Escamilla",
+  "Jose Guadalupe Martinez Ruiz","Pedro Cruz Ugalde","Carlos Rodrigo Garcia Salazar"
+];
+/* Código de acceso personal de cada líder (mismo orden que NAMES), por ejemplo su número de empleado */
+const CODES = [
+  "1147532","43737","989305",
+  "1010278","239724","1080970","986366",
+  "1022749","317381","1029448","1189552",
+  "694225","318343","345531","949502",
+  "1019392","274486","887683","310194",
+  "1027223","87066","1078784","958541",
+  "1100838","1043701","318765","1162860",
+  "160969","145666","989282","811818",
+  "1027668","227358","89867"
+];
+const DEFAULT_STORE = [
+  {id:1, name:'Salida temprano (1 día)', cost:30, stock:6},
+  {id:2, name:'Home office 1 día', cost:25, stock:10},
+  {id:3, name:'Vale de comida', cost:15, stock:20},
+  {id:4, name:'Reconocimiento en junta general', cost:20, stock:34},
+  {id:5, name:'Día libre adicional', cost:50, stock:4},
+  {id:6, name:'Kit / playera Cobra Coin', cost:35, stock:10}
+];
+
+const configLooksReal = !Object.values(firebaseConfig).some(v => String(v).includes('PEGA_AQUI'));
+
+let db = null;
+let participants = [];
+let store = [];
+let transactions = [];
+let connLive = false;
+
+let view = 'role';
+let bankTab = 'operar';
+let historialSub = 'transferencias';
+let selectedParticipantId = null;
+let bankUnlocked = false;
+
+function fmt(n){ const sign = n<0 ? '-' : ''; return sign + '¢' + Math.abs(Math.round(n)); }
+function getP(id){ return participants.find(p=>p.id===id); }
+function getItem(id){ return store.find(s=>s.id===id); }
+function totalCirculating(){ return participants.reduce((s,p)=>s+p.balance,0); }
+
+function showToast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(showToast._tm);
+  showToast._tm = setTimeout(()=>t.classList.remove('show'), 2600);
+}
+
+/* ============ Arranque ============ */
+if(!configLooksReal){
+  renderSetupNeeded();
+} else {
+  firebase.initializeApp(firebaseConfig);
+  db = firebase.firestore();
+  attachListeners();
+  render();
+}
+
+function renderSetupNeeded(){
+  document.getElementById('app').innerHTML = `
+    <div class="setup-box card">
+      <h3>⚙️ Falta conectar Firebase</h3>
+      <p>Este archivo todavía tiene los datos de ejemplo. Para que funcione en la nube, abre este mismo archivo con un editor de texto (Notepad, TextEdit, VS Code) y reemplaza los valores de <code>firebaseConfig</code> al inicio del &lt;script&gt; con los datos reales de tu proyecto Firebase.</p>
+      <p class="hint">Si no sabes cómo obtenerlos, pídele a Claude las instrucciones paso a paso — toma unos 3-5 minutos y es gratis.</p>
+    </div>
+  `;
+}
+
+/* ============ Listeners en tiempo real ============ */
+function attachListeners(){
+  db.collection('cobracoin_participants').orderBy('id').onSnapshot(snap=>{
+    participants = snap.docs.map(d=>d.data());
+    connLive = true;
+    render();
+  }, err=>{ connLive = false; render(); console.error(err); });
+
+  db.collection('cobracoin_store').orderBy('id').onSnapshot(snap=>{
+    store = snap.docs.map(d=>d.data());
+    render();
+  });
+
+  db.collection('cobracoin_transactions').orderBy('ts','desc').limit(300).onSnapshot(snap=>{
+    transactions = snap.docs.map(d=>({id:d.id, ...d.data()}));
+    render();
+  });
+}
+
+/* ============ Inicializar / reiniciar banco en la nube ============ */
+async function seedIfEmpty(){
+  const snap = await db.collection('cobracoin_participants').limit(1).get();
+  if(!snap.empty){ showToast('El banco ya está inicializado en la nube.'); return; }
+  const batch = db.batch();
+  NAMES.forEach((n,i)=>{
+    batch.set(db.collection('cobracoin_participants').doc(String(i+1)), {id:i+1, name:n, balance:START_BALANCE, code:CODES[i]});
+  });
+  DEFAULT_STORE.forEach(item=>{
+    batch.set(db.collection('cobracoin_store').doc(String(item.id)), item);
+  });
+  batch.set(db.collection('cobracoin_meta').doc('info'), {nextItemId:7});
+  await batch.commit();
+  showToast('¡Banco inicializado en la nube!');
+}
+
+async function resetAllCloud(){
+  if(!confirm('¿Reiniciar TODO en la nube? Se borra el historial, la tienda vuelve a su catálogo original y todos regresan a ¢50. Esto no se puede deshacer.')) return;
+  const [txSnap, storeSnap] = await Promise.all([
+    db.collection('cobracoin_transactions').get(),
+    db.collection('cobracoin_store').get()
+  ]);
+  const deletions = [...txSnap.docs, ...storeSnap.docs];
+  for(let i=0;i<deletions.length;i+=450){
+    const batch = db.batch();
+    deletions.slice(i,i+450).forEach(d=>batch.delete(d.ref));
+    await batch.commit();
+  }
+  const batch2 = db.batch();
+  NAMES.forEach((n,i)=>{
+    batch2.set(db.collection('cobracoin_participants').doc(String(i+1)), {id:i+1, name:n, balance:START_BALANCE, code:CODES[i]});
+  });
+  DEFAULT_STORE.forEach(item=> batch2.set(db.collection('cobracoin_store').doc(String(item.id)), item));
+  batch2.set(db.collection('cobracoin_meta').doc('info'), {nextItemId:7});
+  await batch2.commit();
+  showToast('Banco reiniciado en la nube.');
+}
+
+/* ============ Operaciones de dinero (todas atómicas vía transacción) ============ */
+async function fsTransfer(fromId, toId, amount, note){
+  if(!fromId || !toId || fromId===toId) return showToast('Selecciona líderes distintos.');
+  if(!(amount>0)) return showToast('El monto debe ser mayor a 0.');
+  const fromRef = db.collection('cobracoin_participants').doc(String(fromId));
+  const toRef = db.collection('cobracoin_participants').doc(String(toId));
+  try{
+    await db.runTransaction(async t=>{
+      const fromSnap = await t.get(fromRef);
+      const toSnap = await t.get(toRef);
+      const from = fromSnap.data(), to = toSnap.data();
+      if(from.balance < amount) throw new Error('Fondos insuficientes');
+      t.update(fromRef, {balance: from.balance - amount});
+      t.update(toRef, {balance: to.balance + amount});
+      t.set(db.collection('cobracoin_transactions').doc(), {
+        type:'transfer', fromId, fromName:from.name, toId, toName:to.name,
+        amount, note: note||'', ts: Date.now()
+      });
+    });
+    showToast('Transferencia realizada ✓');
+  }catch(e){ showToast('No se pudo transferir: '+e.message); }
+}
+
+async function fsPayment(fromId, amount, note){
+  if(!fromId) return;
+  if(!(amount>0)) return showToast('El monto debe ser mayor a 0.');
+  const fromRef = db.collection('cobracoin_participants').doc(String(fromId));
+  try{
+    await db.runTransaction(async t=>{
+      const fromSnap = await t.get(fromRef);
+      const from = fromSnap.data();
+      if(from.balance < amount) throw new Error('Fondos insuficientes');
+      t.update(fromRef, {balance: from.balance - amount});
+      t.set(db.collection('cobracoin_transactions').doc(), {
+        type:'payment', fromId, fromName:from.name, toId:null, toName:'Banco',
+        amount, note: note||'', ts: Date.now()
+      });
+    });
+    showToast('Pago al banco registrado ✓');
+  }catch(e){ showToast('No se pudo pagar: '+e.message); }
+}
+
+async function fsGrant(toId, amount, note){
+  if(!toId) return;
+  if(!(amount>0)) return showToast('El monto debe ser mayor a 0.');
+  const toRef = db.collection('cobracoin_participants').doc(String(toId));
+  try{
+    await db.runTransaction(async t=>{
+      const toSnap = await t.get(toRef);
+      const to = toSnap.data();
+      t.update(toRef, {balance: to.balance + amount});
+      t.set(db.collection('cobracoin_transactions').doc(), {
+        type:'grant', fromId:null, fromName:'Banco', toId, toName:to.name,
+        amount, note: note||'', ts: Date.now()
+      });
+    });
+    showToast('Banco otorgó '+fmt(amount)+' ✓');
+  }catch(e){ showToast('No se pudo otorgar: '+e.message); }
+}
+
+async function fsAdjust(participantId, delta){
+  const ref = db.collection('cobracoin_participants').doc(String(participantId));
+  try{
+    await db.runTransaction(async t=>{
+      const snap = await t.get(ref);
+      const p = snap.data();
+      const newBal = Math.max(0, p.balance + delta);
+      const diff = newBal - p.balance;
+      if(diff===0) return;
+      t.update(ref, {balance:newBal});
+      t.set(db.collection('cobracoin_transactions').doc(), {
+        type:'adjust',
+        fromId: diff<0 ? participantId : null, fromName: diff<0 ? p.name : 'Banco',
+        toId: diff<0 ? null : participantId, toName: diff<0 ? 'Banco' : p.name,
+        amount: Math.abs(diff), note:'Ajuste rápido', ts: Date.now()
+      });
+    });
+  }catch(e){ showToast('No se pudo ajustar: '+e.message); }
+}
+
+async function fsRename(participantId, name){
+  if(!name) return;
+  try{ await db.collection('cobracoin_participants').doc(String(participantId)).update({name}); }
+  catch(e){ showToast('No se pudo renombrar.'); }
+}
+
+/* Canje: la función que usan los líderes desde su celular */
+async function fsRedeem(participantId, itemId){
+  const partRef = db.collection('cobracoin_participants').doc(String(participantId));
+  const itemRef = db.collection('cobracoin_store').doc(String(itemId));
+  try{
+    await db.runTransaction(async t=>{
+      const partSnap = await t.get(partRef);
+      const itemSnap = await t.get(itemRef);
+      if(!partSnap.exists || !itemSnap.exists) throw new Error('no encontrado');
+      const p = partSnap.data(), item = itemSnap.data();
+      if(item.stock<=0) throw new Error('sin inventario disponible');
+      if(p.balance < item.cost) throw new Error('fondos insuficientes');
+      t.update(partRef, {balance: p.balance - item.cost});
+      t.update(itemRef, {stock: item.stock - 1});
+      t.set(db.collection('cobracoin_transactions').doc(), {
+        type:'redeem', fromId:participantId, fromName:p.name, toId:null, toName:'Banco',
+        amount:item.cost, note:'Canjeado: '+item.name, itemId, ts: Date.now()
+      });
+    });
+    showToast('¡Canje exitoso! 🎉');
+  }catch(e){ showToast('No se pudo canjear: '+e.message); }
+}
+
+async function fsAddItem(name, cost, stock){
+  if(!name || !(cost>0) || !(stock>0)) return showToast('Completa nombre, costo e inventario.');
+  const metaRef = db.collection('cobracoin_meta').doc('info');
+  try{
+    await db.runTransaction(async t=>{
+      const metaSnap = await t.get(metaRef);
+      const nextId = metaSnap.exists ? (metaSnap.data().nextItemId || 7) : 7;
+      t.set(db.collection('cobracoin_store').doc(String(nextId)), {id:nextId, name, cost, stock});
+      t.set(metaRef, {nextItemId: nextId+1}, {merge:true});
+    });
+    showToast('Beneficio agregado ✓');
+  }catch(e){ showToast('No se pudo agregar.'); }
+}
+
+async function fsRemoveItem(itemId){
+  await db.collection('cobracoin_store').doc(String(itemId)).delete();
+}
+
+/* Anular cualquier transacción, sin importar su posición */
+async function fsAnnul(txId){
+  const txRef = db.collection('cobracoin_transactions').doc(txId);
+  try{
+    const txSnap = await txRef.get();
+    if(!txSnap.exists) return;
+    const tx = txSnap.data();
+    const desc = tx.fromName+' → '+tx.toName+' · '+fmt(tx.amount)+(tx.note?' · '+tx.note:'');
+    if(!confirm('¿Anular esta operación?\n'+desc+'\n\nEsto revertirá el saldo correspondiente.')) return;
+
+    await db.runTransaction(async t=>{
+      if(tx.type==='transfer'){
+        const fromRef = db.collection('cobracoin_participants').doc(String(tx.fromId));
+        const toRef = db.collection('cobracoin_participants').doc(String(tx.toId));
+        const fromSnap = await t.get(fromRef), toSnap = await t.get(toRef);
+        t.update(fromRef, {balance: fromSnap.data().balance + tx.amount});
+        t.update(toRef, {balance: toSnap.data().balance - tx.amount});
+      } else if(tx.type==='payment' || tx.type==='redeem' || (tx.type==='adjust' && tx.toId===null)){
+        const fromRef = db.collection('cobracoin_participants').doc(String(tx.fromId));
+        const fromSnap = await t.get(fromRef);
+        t.update(fromRef, {balance: fromSnap.data().balance + tx.amount});
+        if(tx.type==='redeem' && tx.itemId){
+          const itemRef = db.collection('cobracoin_store').doc(String(tx.itemId));
+          const itemSnap = await t.get(itemRef);
+          if(itemSnap.exists) t.update(itemRef, {stock: itemSnap.data().stock + 1});
+        }
+      } else if(tx.type==='grant' || (tx.type==='adjust' && tx.fromId===null)){
+        const toRef = db.collection('cobracoin_participants').doc(String(tx.toId));
+        const toSnap = await t.get(toRef);
+        t.update(toRef, {balance: toSnap.data().balance - tx.amount});
+      }
+      t.delete(txRef);
+    });
+    showToast('Operación anulada');
+  }catch(e){ showToast('No se pudo anular: '+e.message); }
+}
+
+async function undoLast(){
+  if(transactions.length===0) return;
+  await fsAnnul(transactions[0].id);
+}
+
+/* ============ Render ============ */
+function render(){
+  const app = document.getElementById('app');
+  if(view==='role'){ app.innerHTML = renderRole(); attachRoleEvents(); return; }
+  if(view==='bank'){ app.innerHTML = renderBank(); attachBankEvents(); return; }
+  if(view==='participant'){ app.innerHTML = renderParticipant(); attachParticipantEvents(); return; }
+}
+
+function connIndicator(){
+  return `<div class="conn-dot ${connLive?'live':'down'}"><span class="dot"></span>${connLive?'En vivo':'Sin conexión'}</div>`;
+}
+
+function marquee(subtitle, showSave){
+  return `
+  <div class="marquee">
+    <div class="brand">
+      <div class="coin-badge">¢</div>
+      <div><h1>COBRA COIN</h1><small>${subtitle}</small></div>
+    </div>
+    <div style="display:flex; align-items:center; gap:16px; flex-wrap:wrap;">
+      ${connIndicator()}
+      <div class="stat">
+        <div class="num">${fmt(totalCirculating())}</div>
+        <div class="lbl">En circulación</div>
+      </div>
+    </div>
+  </div>`;
+}
+
+function renderRole(){
+  return `
+    ${marquee('Workshop CAMPEONES · En vivo')}
+    <div class="role-grid">
+      <div class="role-card" id="pick-bank">
+        <span class="tag">Operador</span>
+        <h2>🏦 Soy el Banco</h2>
+        <p>Controla transferencias, otorga o recibe Cobra Coins, administra la tienda y ve el marcador. Requiere PIN de operador.</p>
+      </div>
+      <div class="role-card" id="pick-participant">
+        <span class="tag">Líder</span>
+        <h2>🙋 Soy Participante</h2>
+        <p>Consulta tu saldo en tiempo real y compra beneficios directamente desde tu celular.</p>
+      </div>
+    </div>
+    <p class="hint">Todos los dispositivos ven el mismo banco actualizado en tiempo real — no importa si son 1 o 34 celulares conectados a la vez.</p>
+  `;
+}
+
+function attachRoleEvents(){
+  document.getElementById('pick-bank').onclick = ()=>{ view='bankPin'; render(); renderBankPinGate(); };
+  document.getElementById('pick-participant').onclick = ()=>{ view='participantLogin'; render(); renderParticipantLogin(); };
+}
+
+/* ---- Puerta de PIN del banco ---- */
+function renderBankPinGate(){
+  document.getElementById('app').innerHTML = `
+    ${marquee('Acceso del Banco')}
+    <span class="backlink" id="back-role">← Cambiar de rol</span>
+    <div class="card" style="max-width:380px; margin:0 auto; text-align:center;">
+      <h3>🔒 PIN de operador</h3>
+      <div class="pin-boxes"><input type="password" id="bank-pin" maxlength="6" inputmode="numeric"></div>
+      <button class="btn-gold" id="bank-pin-go" style="width:100%;">Entrar</button>
+    </div>
+  `;
+  document.getElementById('back-role').onclick = ()=>{ view='role'; render(); };
+  document.getElementById('bank-pin-go').onclick = ()=>{
+    if(document.getElementById('bank-pin').value === OPERATOR_PIN){
+      bankUnlocked = true; view='bank'; bankTab='operar'; render();
+    } else { showToast('PIN incorrecto'); }
+  };
+  document.getElementById('bank-pin').onkeydown = (e)=>{ if(e.key==='Enter') document.getElementById('bank-pin-go').click(); };
+}
+
+/* ---- Login de participante (nombre + código = su número de líder) ---- */
+function renderParticipantLogin(){
+  document.getElementById('app').innerHTML = `
+    ${marquee('Acceso de líder')}
+    <span class="backlink" id="back-role">← Cambiar de rol</span>
+    <div class="card" style="max-width:420px; margin:0 auto;">
+      <h3>👋 ¿Quién eres?</h3>
+      <div class="field" style="margin-bottom:10px;">
+        <label>Tu nombre</label>
+        <select id="who">${optionsForParticipants()}</select>
+      </div>
+      <div class="field" style="margin-bottom:14px;">
+        <label>Tu código de acceso personal</label>
+        <input type="text" id="who-code" maxlength="10" inputmode="numeric" placeholder="Tu código">
+      </div>
+      <button class="btn-jade" id="who-go" style="width:100%;">Entrar</button>
+    </div>
+  `;
+  document.getElementById('back-role').onclick = ()=>{ view='role'; render(); };
+  document.getElementById('who-go').onclick = ()=>{
+    const id = parseInt(document.getElementById('who').value);
+    const code = document.getElementById('who-code').value.trim();
+    const p = getP(id);
+    if(p && p.code && code === p.code){
+      selectedParticipantId = id; view='participant'; render();
+    } else { showToast('Código incorrecto para ese líder'); }
+  };
+}
+
+/* ---- Panel del banco ---- */
+function renderBank(){
+  if(!bankUnlocked){ renderBankPinGate(); return ''; }
+  const tabs = ['operar','lideres','tienda','marcador','historial'];
+  const labels = {operar:'Operar', lideres:'Líderes', tienda:'Tienda', marcador:'Marcador', historial:'Historial'};
+  let body = '';
+  if(bankTab==='operar') body = renderOperar();
+  if(bankTab==='lideres') body = renderLideres();
+  if(bankTab==='tienda') body = renderTienda();
+  if(bankTab==='marcador') body = renderMarcador();
+  if(bankTab==='historial') body = renderHistorial();
+
+  return `
+    ${marquee('Panel del Banco')}
+    <span class="backlink" id="back-role">← Cambiar de rol</span>
+    <div class="tabs">
+      ${tabs.map(t=>`<div class="tab ${bankTab===t?'active':''}" data-tab="${t}">${labels[t]}</div>`).join('')}
+    </div>
+    ${body}
+  `;
+}
+
+function optionsForParticipants(){
+  return participants.map(p=>`<option value="${p.id}">${p.name} (${fmt(p.balance)})</option>`).join('');
+}
+function optionsForStore(){
+  return store.map(s=>`<option value="${s.id}">${s.name} — ${fmt(s.cost)} (${s.stock} disp.)</option>`).join('');
+}
+
+function renderOperar(){
+  if(participants.length===0){
+    return `<div class="card"><h3>⚠️ El banco aún no está inicializado en la nube</h3>
+      <p class="hint">Toca el botón para crear los 34 líderes y la tienda por primera vez.</p>
+      <button class="btn-gold" id="seed-btn">Inicializar banco en la nube</button>
+    </div>`;
+  }
+  return `
+    <div class="card">
+      <h3>💸 Transferencia entre líderes</h3>
+      <div class="row">
+        <div class="field"><label>De</label><select id="tr-from">${optionsForParticipants()}</select></div>
+        <div class="field"><label>Para</label><select id="tr-to">${optionsForParticipants()}</select></div>
+        <div class="field" style="max-width:120px;"><label>Monto</label><input type="number" id="tr-amount" min="1" placeholder="0"></div>
+        <div class="field"><label>Nota (opcional)</label><input type="text" id="tr-note" placeholder="Ej. Ronda 1"></div>
+      </div>
+      <div class="row" style="margin-top:12px;"><button class="btn-gold" id="tr-go">Transferir</button></div>
+    </div>
+
+    <div class="card">
+      <h3>🏦 Pago de líder al banco</h3>
+      <div class="row">
+        <div class="field"><label>Líder</label><select id="pay-from">${optionsForParticipants()}</select></div>
+        <div class="field" style="max-width:120px;"><label>Monto</label><input type="number" id="pay-amount" min="1" placeholder="0"></div>
+        <div class="field"><label>Nota (opcional)</label><input type="text" id="pay-note" placeholder="Ej. Multa / compra"></div>
+      </div>
+      <div class="row" style="margin-top:12px;"><button class="btn-viper" id="pay-go">Pagar al banco</button></div>
+    </div>
+
+    <div class="card">
+      <h3>🎁 Banco otorga Cobra Coins</h3>
+      <div class="row">
+        <div class="field"><label>Líder</label><select id="grant-to">${optionsForParticipants()}</select></div>
+        <div class="field" style="max-width:120px;"><label>Monto</label><input type="number" id="grant-amount" min="1" placeholder="0"></div>
+        <div class="field"><label>Nota (opcional)</label><input type="text" id="grant-note" placeholder="Ej. Premio dinámica"></div>
+      </div>
+      <div class="row" style="margin-top:12px;"><button class="btn-jade" id="grant-go">Otorgar</button></div>
+    </div>
+
+    <div class="card">
+      <h3>📋 Últimos movimientos</h3>
+      <div class="row" style="margin-bottom:10px;">
+        <button class="btn-ghost" id="undo-btn" ${transactions.length===0?'disabled':''}>Deshacer última operación</button>
+      </div>
+      ${renderLedgerList(transactions.slice(0,6), true)}
+    </div>
+  `;
+}
+
+function renderLideres(){
+  return `
+    <div class="card">
+      <h3>🐍 34 Líderes · saldo y nombre</h3>
+      <p class="hint" style="margin-top:-4px;margin-bottom:10px;">Toca un nombre para editarlo. Usa los botones ± para ajustes rápidos de ¢5.</p>
+      <div class="p-grid">
+        ${participants.map(p=>`
+          <div class="p-item">
+            <div style="flex:1;min-width:0;">
+              <input class="name-edit" data-id="${p.id}" value="${p.name}">
+              <div class="bal">${fmt(p.balance)}</div>
+            </div>
+            <div class="mini">
+              <button class="btn-ghost" data-adj="${p.id}" data-delta="-5">−5</button>
+              <button class="btn-ghost" data-adj="${p.id}" data-delta="5">+5</button>
+            </div>
+          </div>
+        `).join('')}
+      </div>
+      <div class="row" style="margin-top:16px;">
+        <button class="btn-viper" id="reset-btn">Reiniciar banco en la nube (todos a ¢50)</button>
+      </div>
+    </div>
+  `;
+}
+
+function renderTienda(){
+  return `
+    <div class="card">
+      <h3>🛍️ Canjear beneficio (desde el panel del banco)</h3>
+      <div class="row">
+        <div class="field"><label>Líder</label><select id="redeem-who">${optionsForParticipants()}</select></div>
+        <div class="field"><label>Beneficio</label><select id="redeem-item">${optionsForStore()}</select></div>
+      </div>
+      <div class="row" style="margin-top:12px;"><button class="btn-jade" id="redeem-go">Canjear</button></div>
+      <p class="hint">Los líderes también pueden canjear directamente desde su propio celular, en su vista de Participante.</p>
+    </div>
+    <div class="card">
+      <h3>🎟️ Catálogo de beneficios</h3>
+      <div class="store-grid">
+        ${store.map(s=>`
+          <div class="store-item">
+            <div class="s-name">${s.name}</div>
+            <div class="s-meta">${fmt(s.cost)} · ${s.stock} disponibles</div>
+            <button class="btn-ghost" data-del="${s.id}" style="font-size:12px;padding:4px 10px;">Quitar</button>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+    <div class="card">
+      <h3>➕ Agregar beneficio</h3>
+      <div class="row">
+        <div class="field" style="flex:2;"><label>Nombre</label><input type="text" id="new-item-name" placeholder="Ej. Vale de gasolina"></div>
+        <div class="field" style="max-width:120px;"><label>Costo ¢</label><input type="number" id="new-item-cost" min="1" placeholder="0"></div>
+        <div class="field" style="max-width:120px;"><label>Inventario</label><input type="number" id="new-item-stock" min="1" placeholder="0"></div>
+      </div>
+      <div class="row" style="margin-top:12px;"><button class="btn-gold" id="new-item-go">Agregar a la tienda</button></div>
+    </div>
+  `;
+}
+
+function renderMarcador(){
+  const sorted = [...participants].sort((a,b)=>b.balance-a.balance);
+  const max = Math.max(...sorted.map(p=>p.balance), 1);
+  const podioOrder = [
+    {p:sorted[1], cls:'p2', label:'2° lugar', medal:'🥈'},
+    {p:sorted[0], cls:'p1', label:'1° lugar', medal:'🥇'},
+    {p:sorted[2], cls:'p3', label:'3° lugar', medal:'🥉'}
+  ];
+  return `
+    <div class="card">
+      <h3>🏆 Podio de Campeones</h3>
+      <div class="podio">
+        ${podioOrder.map(o=> o.p ? `
+          <div class="podio-card ${o.cls}">
+            <span class="medal">${o.medal}</span>
+            <div class="rank-label">${o.label}</div>
+            <div class="p-name">${o.p.name}</div>
+            <div class="p-bal">${fmt(o.p.balance)}</div>
+          </div>` : '').join('')}
+      </div>
+      <h3>📊 Marcador general</h3>
+      ${sorted.map((p,i)=>`
+        <div class="board-row">
+          <div class="rank">${i+1}</div>
+          <div style="flex:1;">
+            <div style="display:flex;justify-content:space-between;">
+              <span class="board-name">${p.name}</span>
+              <span class="board-bal">${fmt(p.balance)}</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill" style="width:${(p.balance/max*100).toFixed(0)}%"></div></div>
+          </div>
+        </div>
+      `).join('')}
+    </div>
+  `;
+}
+
+function renderHistorial(){
+  const transferTypes = ['transfer','payment','grant','adjust'];
+  const transfers = transactions.filter(t=>transferTypes.includes(t.type));
+  const redeems = transactions.filter(t=>t.type==='redeem');
+  const sub = historialSub;
+  return `
+    <div class="card">
+      <div class="tabs" style="margin-bottom:12px;">
+        <div class="tab ${sub==='transferencias'?'active':''}" data-hsub="transferencias">Transferencias (${transfers.length})</div>
+        <div class="tab ${sub==='canjes'?'active':''}" data-hsub="canjes">Compras / Canjes (${redeems.length})</div>
+      </div>
+      ${sub==='transferencias' ? renderLedgerList(transfers, true) : renderLedgerList(redeems, true)}
+    </div>
+  `;
+}
+
+function renderLedgerList(list, annullable){
+  if(list.length===0) return '<div class="empty">Aún no hay movimientos.</div>';
+  return `<div class="ledger">${list.map(tx=>{
+    const time = new Date(tx.ts).toLocaleTimeString('es-MX',{hour:'2-digit',minute:'2-digit'});
+    const cls = tx.type==='grant' ? 'pos' : ((tx.type==='payment'||tx.type==='redeem') ? 'neg' : '');
+    return `<div class="tx">
+      <div class="desc"><b>${tx.fromName}</b> → <b>${tx.toName}</b>${tx.note?' · '+tx.note:''}</div>
+      <div style="text-align:right; display:flex; align-items:center; gap:10px;">
+        <div>
+          <div class="amt ${cls}">${fmt(tx.amount)}</div>
+          <div class="when">${time}</div>
+        </div>
+        ${annullable ? `<button class="btn-ghost" data-annul="${tx.id}" style="font-size:11px; padding:4px 9px;">Anular</button>` : ''}
+      </div>
+    </div>`;
+  }).join('')}</div>`;
+}
+
+function attachBankEvents(){
+  const back = document.getElementById('back-role');
+  if(back) back.onclick = ()=>{ view='role'; bankUnlocked=false; render(); };
+  document.querySelectorAll('.tab[data-tab]').forEach(t=>{ t.onclick = ()=>{ bankTab = t.dataset.tab; render(); }; });
+  document.querySelectorAll('.tab[data-hsub]').forEach(t=>{ t.onclick = ()=>{ historialSub = t.dataset.hsub; render(); }; });
+  document.querySelectorAll('[data-annul]').forEach(btn=>{ btn.onclick = ()=> fsAnnul(btn.dataset.annul); });
+
+  const seedBtn = document.getElementById('seed-btn');
+  if(seedBtn) seedBtn.onclick = seedIfEmpty;
+
+  if(bankTab==='operar' && participants.length>0){
+    document.getElementById('tr-go').onclick = ()=>{
+      fsTransfer(
+        parseInt(document.getElementById('tr-from').value),
+        parseInt(document.getElementById('tr-to').value),
+        parseFloat(document.getElementById('tr-amount').value),
+        document.getElementById('tr-note').value
+      );
+    };
+    document.getElementById('pay-go').onclick = ()=>{
+      fsPayment(
+        parseInt(document.getElementById('pay-from').value),
+        parseFloat(document.getElementById('pay-amount').value),
+        document.getElementById('pay-note').value
+      );
+    };
+    document.getElementById('grant-go').onclick = ()=>{
+      fsGrant(
+        parseInt(document.getElementById('grant-to').value),
+        parseFloat(document.getElementById('grant-amount').value),
+        document.getElementById('grant-note').value
+      );
+    };
+    const undoBtn = document.getElementById('undo-btn');
+    if(undoBtn) undoBtn.onclick = undoLast;
+  }
+
+  if(bankTab==='lideres'){
+    document.querySelectorAll('.name-edit').forEach(inp=>{
+      inp.onchange = ()=> fsRename(parseInt(inp.dataset.id), inp.value);
+    });
+    document.querySelectorAll('[data-adj]').forEach(btn=>{
+      btn.onclick = ()=> fsAdjust(parseInt(btn.dataset.adj), parseInt(btn.dataset.delta));
+    });
+    document.getElementById('reset-btn').onclick = resetAllCloud;
+  }
+
+  if(bankTab==='tienda'){
+    const redeemGo = document.getElementById('redeem-go');
+    if(redeemGo) redeemGo.onclick = ()=>{
+      fsRedeem(parseInt(document.getElementById('redeem-who').value), parseInt(document.getElementById('redeem-item').value));
+    };
+    document.querySelectorAll('[data-del]').forEach(btn=>{
+      btn.onclick = ()=> fsRemoveItem(parseInt(btn.dataset.del));
+    });
+    const newItemGo = document.getElementById('new-item-go');
+    if(newItemGo) newItemGo.onclick = ()=>{
+      fsAddItem(
+        document.getElementById('new-item-name').value.trim(),
+        parseFloat(document.getElementById('new-item-cost').value),
+        parseInt(document.getElementById('new-item-stock').value)
+      );
+    };
+  }
+}
+
+/* ---- Vista de participante (celular) ---- */
+function renderParticipant(){
+  const p = getP(selectedParticipantId);
+  if(!p){
+    return `${marquee('Cargando...')}<div class="card"><p class="hint">Buscando tu cuenta... si el banco aún no se ha inicializado, pídele al facilitador que lo haga desde el panel del Banco.</p></div>`;
+  }
+  const myTx = transactions.filter(t=>t.fromId===p.id || t.toId===p.id).slice(0,20);
+  let ptab = window._ptab || 'saldo';
+  return `
+    ${marquee(p.name)}
+    <span class="backlink" id="back-select">← Salir</span>
+    <div class="tabs">
+      <div class="tab ${ptab==='saldo'?'active':''}" data-ptab="saldo">Mi saldo</div>
+      <div class="tab ${ptab==='tienda'?'active':''}" data-ptab="tienda">Tienda</div>
+      <div class="tab ${ptab==='historial'?'active':''}" data-ptab="historial">Mis movimientos</div>
+    </div>
+    ${ptab==='saldo' ? `
+      <div class="card">
+        <div class="balance-hero">
+          <div class="amount">${fmt(p.balance)}</div>
+          <div class="label">Tu saldo actual</div>
+        </div>
+      </div>
+    ` : ''}
+    ${ptab==='tienda' ? `
+      <div class="card">
+        <h3>🛍️ Canjea tus Cobra Coins</h3>
+        ${store.map(s=>`
+          <div class="store-item-big">
+            <div class="s-name">${s.name}</div>
+            <div class="s-meta">${fmt(s.cost)} · ${s.stock} disponibles</div>
+            <button class="btn-jade" data-buy="${s.id}" ${(s.stock<=0 || p.balance<s.cost) ? 'disabled':''} style="width:100%;">
+              ${s.stock<=0 ? 'Agotado' : (p.balance<s.cost ? 'Saldo insuficiente' : 'Comprar')}
+            </button>
+          </div>
+        `).join('')}
+      </div>
+    ` : ''}
+    ${ptab==='historial' ? `
+      <div class="card">
+        <h3>📋 Tus movimientos recientes</h3>
+        ${renderLedgerList(myTx, false)}
+      </div>
+    ` : ''}
+  `;
+}
+
+function attachParticipantEvents(){
+  const backSelect = document.getElementById('back-select');
+  if(backSelect) backSelect.onclick = ()=>{ selectedParticipantId=null; view='role'; render(); };
+  document.querySelectorAll('[data-ptab]').forEach(t=>{
+    t.onclick = ()=>{ window._ptab = t.dataset.ptab; render(); };
+  });
+  document.querySelectorAll('[data-buy]').forEach(btn=>{
+    btn.onclick = ()=>{
+      if(!confirm('¿Confirmar canje por '+fmt(getItem(parseInt(btn.dataset.buy)).cost)+'?')) return;
+      fsRedeem(selectedParticipantId, parseInt(btn.dataset.buy));
+    };
+  });
+}
+</script>
+
+
+</body></html>
