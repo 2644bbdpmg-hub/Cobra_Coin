@@ -1,15 +1,16 @@
-<!DOCTYPE html>
-<!-- saved from url=(0064)file:///Users/renedamianmercado/Downloads/cobra_coin_live_2.html -->
-<html lang="es"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>COBRA COIN · En vivo · CAMPEONES</title>
-<link rel="preconnect" href="https://fonts.googleapis.com/">
-<link href="./COBRA COIN · En vivo · CAMPEONES_files/css2" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 
 <!-- Firebase (se carga desde el navegador de cada persona, no requiere que tú instales nada) -->
-<script src="./COBRA COIN · En vivo · CAMPEONES_files/firebase-app-compat.js"></script>
-<script src="./COBRA COIN · En vivo · CAMPEONES_files/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 
 <style>
   :root{
@@ -207,85 +208,17 @@
 </style>
 </head>
 <body>
-<div class="wrap" id="app">
-    
-  <div class="marquee">
-    <div class="brand">
-      <div class="coin-badge">¢</div>
-      <div><h1>COBRA COIN</h1><small>Jesus Alberto Gomez Martinez</small></div>
-    </div>
-    <div style="display:flex; align-items:center; gap:16px; flex-wrap:wrap;">
-      <div class="conn-dot live"><span class="dot"></span>En vivo</div>
-      <div class="stat">
-        <div class="num">¢1700</div>
-        <div class="lbl">En circulación</div>
-      </div>
+<div class="wrap" id="app"></div>
+<div class="toast" id="toast"></div>
+<div id="confirm-overlay" style="display:none; position:fixed; inset:0; background:rgba(20,15,5,0.55); z-index:100; align-items:center; justify-content:center; padding:20px;">
+  <div style="background:var(--surface); border-radius:16px; padding:22px; max-width:380px; width:100%; box-shadow:0 12px 30px rgba(0,0,0,0.3);">
+    <p id="confirm-message" style="font-size:15px; color:var(--bone); white-space:pre-line; margin:0 0 18px;"></p>
+    <div style="display:flex; gap:10px;">
+      <button class="btn-ghost" id="confirm-cancel" style="flex:1;">Cancelar</button>
+      <button class="btn-jade" id="confirm-ok" style="flex:1;">Confirmar</button>
     </div>
   </div>
-    <span class="backlink" id="back-select">← Salir</span>
-    <div class="tabs">
-      <div class="tab " data-ptab="saldo">Mi saldo</div>
-      <div class="tab active" data-ptab="tienda">Tienda</div>
-      <div class="tab " data-ptab="historial">Mis movimientos</div>
-    </div>
-    
-    
-      <div class="card">
-        <h3>🛍️ Canjea tus Cobra Coins</h3>
-        
-          <div class="store-item-big">
-            <div class="s-name">Salida temprano (1 día)</div>
-            <div class="s-meta">¢30 · 6 disponibles</div>
-            <button class="btn-jade" data-buy="1" style="width:100%;">
-              Comprar
-            </button>
-          </div>
-        
-          <div class="store-item-big">
-            <div class="s-name">Home office 1 día</div>
-            <div class="s-meta">¢25 · 10 disponibles</div>
-            <button class="btn-jade" data-buy="2" style="width:100%;">
-              Comprar
-            </button>
-          </div>
-        
-          <div class="store-item-big">
-            <div class="s-name">Vale de comida</div>
-            <div class="s-meta">¢15 · 20 disponibles</div>
-            <button class="btn-jade" data-buy="3" style="width:100%;">
-              Comprar
-            </button>
-          </div>
-        
-          <div class="store-item-big">
-            <div class="s-name">Reconocimiento en junta general</div>
-            <div class="s-meta">¢20 · 34 disponibles</div>
-            <button class="btn-jade" data-buy="4" style="width:100%;">
-              Comprar
-            </button>
-          </div>
-        
-          <div class="store-item-big">
-            <div class="s-name">Día libre adicional</div>
-            <div class="s-meta">¢50 · 4 disponibles</div>
-            <button class="btn-jade" data-buy="5" style="width:100%;">
-              Comprar
-            </button>
-          </div>
-        
-          <div class="store-item-big">
-            <div class="s-name">Kit / playera Cobra Coin</div>
-            <div class="s-meta">¢35 · 10 disponibles</div>
-            <button class="btn-jade" data-buy="6" style="width:100%;">
-              Comprar
-            </button>
-          </div>
-        
-      </div>
-    
-    
-  </div>
-<div class="toast" id="toast">Banco reiniciado en la nube.</div>
+</div>
 
 <script>
 /* ============================================================
@@ -357,6 +290,17 @@ function getP(id){ return participants.find(p=>p.id===id); }
 function getItem(id){ return store.find(s=>s.id===id); }
 function totalCirculating(){ return participants.reduce((s,p)=>s+p.balance,0); }
 
+function showConfirm(message, onConfirm){
+  const overlay = document.getElementById('confirm-overlay');
+  document.getElementById('confirm-message').textContent = message;
+  overlay.style.display = 'flex';
+  const okBtn = document.getElementById('confirm-ok');
+  const cancelBtn = document.getElementById('confirm-cancel');
+  const cleanup = ()=>{ overlay.style.display = 'none'; okBtn.onclick = null; cancelBtn.onclick = null; };
+  okBtn.onclick = ()=>{ cleanup(); onConfirm(); };
+  cancelBtn.onclick = ()=>{ cleanup(); };
+}
+
 function showToast(msg){
   const t = document.getElementById('toast');
   t.textContent = msg;
@@ -420,26 +364,27 @@ async function seedIfEmpty(){
   showToast('¡Banco inicializado en la nube!');
 }
 
-async function resetAllCloud(){
-  if(!confirm('¿Reiniciar TODO en la nube? Se borra el historial, la tienda vuelve a su catálogo original y todos regresan a ¢50. Esto no se puede deshacer.')) return;
-  const [txSnap, storeSnap] = await Promise.all([
-    db.collection('cobracoin_transactions').get(),
-    db.collection('cobracoin_store').get()
-  ]);
-  const deletions = [...txSnap.docs, ...storeSnap.docs];
-  for(let i=0;i<deletions.length;i+=450){
-    const batch = db.batch();
-    deletions.slice(i,i+450).forEach(d=>batch.delete(d.ref));
-    await batch.commit();
-  }
-  const batch2 = db.batch();
-  NAMES.forEach((n,i)=>{
-    batch2.set(db.collection('cobracoin_participants').doc(String(i+1)), {id:i+1, name:n, balance:START_BALANCE, code:CODES[i]});
+function resetAllCloud(){
+  showConfirm('¿Reiniciar TODO en la nube? Se borra el historial, la tienda vuelve a su catálogo original y todos regresan a ¢50. Esto no se puede deshacer.', async ()=>{
+    const [txSnap, storeSnap] = await Promise.all([
+      db.collection('cobracoin_transactions').get(),
+      db.collection('cobracoin_store').get()
+    ]);
+    const deletions = [...txSnap.docs, ...storeSnap.docs];
+    for(let i=0;i<deletions.length;i+=450){
+      const batch = db.batch();
+      deletions.slice(i,i+450).forEach(d=>batch.delete(d.ref));
+      await batch.commit();
+    }
+    const batch2 = db.batch();
+    NAMES.forEach((n,i)=>{
+      batch2.set(db.collection('cobracoin_participants').doc(String(i+1)), {id:i+1, name:n, balance:START_BALANCE, code:CODES[i]});
+    });
+    DEFAULT_STORE.forEach(item=> batch2.set(db.collection('cobracoin_store').doc(String(item.id)), item));
+    batch2.set(db.collection('cobracoin_meta').doc('info'), {nextItemId:7});
+    await batch2.commit();
+    showToast('Banco reiniciado en la nube.');
   });
-  DEFAULT_STORE.forEach(item=> batch2.set(db.collection('cobracoin_store').doc(String(item.id)), item));
-  batch2.set(db.collection('cobracoin_meta').doc('info'), {nextItemId:7});
-  await batch2.commit();
-  showToast('Banco reiniciado en la nube.');
 }
 
 /* ============ Operaciones de dinero (todas atómicas vía transacción) ============ */
@@ -577,32 +522,34 @@ async function fsAnnul(txId){
     if(!txSnap.exists) return;
     const tx = txSnap.data();
     const desc = tx.fromName+' → '+tx.toName+' · '+fmt(tx.amount)+(tx.note?' · '+tx.note:'');
-    if(!confirm('¿Anular esta operación?\n'+desc+'\n\nEsto revertirá el saldo correspondiente.')) return;
-
-    await db.runTransaction(async t=>{
-      if(tx.type==='transfer'){
-        const fromRef = db.collection('cobracoin_participants').doc(String(tx.fromId));
-        const toRef = db.collection('cobracoin_participants').doc(String(tx.toId));
-        const fromSnap = await t.get(fromRef), toSnap = await t.get(toRef);
-        t.update(fromRef, {balance: fromSnap.data().balance + tx.amount});
-        t.update(toRef, {balance: toSnap.data().balance - tx.amount});
-      } else if(tx.type==='payment' || tx.type==='redeem' || (tx.type==='adjust' && tx.toId===null)){
-        const fromRef = db.collection('cobracoin_participants').doc(String(tx.fromId));
-        const fromSnap = await t.get(fromRef);
-        t.update(fromRef, {balance: fromSnap.data().balance + tx.amount});
-        if(tx.type==='redeem' && tx.itemId){
-          const itemRef = db.collection('cobracoin_store').doc(String(tx.itemId));
-          const itemSnap = await t.get(itemRef);
-          if(itemSnap.exists) t.update(itemRef, {stock: itemSnap.data().stock + 1});
-        }
-      } else if(tx.type==='grant' || (tx.type==='adjust' && tx.fromId===null)){
-        const toRef = db.collection('cobracoin_participants').doc(String(tx.toId));
-        const toSnap = await t.get(toRef);
-        t.update(toRef, {balance: toSnap.data().balance - tx.amount});
-      }
-      t.delete(txRef);
+    showConfirm('¿Anular esta operación?\n'+desc+'\n\nEsto revertirá el saldo correspondiente.', async ()=>{
+      try{
+        await db.runTransaction(async t=>{
+          if(tx.type==='transfer'){
+            const fromRef = db.collection('cobracoin_participants').doc(String(tx.fromId));
+            const toRef = db.collection('cobracoin_participants').doc(String(tx.toId));
+            const fromSnap = await t.get(fromRef), toSnap = await t.get(toRef);
+            t.update(fromRef, {balance: fromSnap.data().balance + tx.amount});
+            t.update(toRef, {balance: toSnap.data().balance - tx.amount});
+          } else if(tx.type==='payment' || tx.type==='redeem' || (tx.type==='adjust' && tx.toId===null)){
+            const fromRef = db.collection('cobracoin_participants').doc(String(tx.fromId));
+            const fromSnap = await t.get(fromRef);
+            t.update(fromRef, {balance: fromSnap.data().balance + tx.amount});
+            if(tx.type==='redeem' && tx.itemId){
+              const itemRef = db.collection('cobracoin_store').doc(String(tx.itemId));
+              const itemSnap = await t.get(itemRef);
+              if(itemSnap.exists) t.update(itemRef, {stock: itemSnap.data().stock + 1});
+            }
+          } else if(tx.type==='grant' || (tx.type==='adjust' && tx.fromId===null)){
+            const toRef = db.collection('cobracoin_participants').doc(String(tx.toId));
+            const toSnap = await t.get(toRef);
+            t.update(toRef, {balance: toSnap.data().balance - tx.amount});
+          }
+          t.delete(txRef);
+        });
+        showToast('Operación anulada');
+      }catch(e){ showToast('No se pudo anular: '+e.message); }
     });
-    showToast('Operación anulada');
   }catch(e){ showToast('No se pudo anular: '+e.message); }
 }
 
@@ -1003,6 +950,7 @@ function renderParticipant(){
     <div class="tabs">
       <div class="tab ${ptab==='saldo'?'active':''}" data-ptab="saldo">Mi saldo</div>
       <div class="tab ${ptab==='tienda'?'active':''}" data-ptab="tienda">Tienda</div>
+      <div class="tab ${ptab==='pagar'?'active':''}" data-ptab="pagar">Pagar al banco</div>
       <div class="tab ${ptab==='historial'?'active':''}" data-ptab="historial">Mis movimientos</div>
     </div>
     ${ptab==='saldo' ? `
@@ -1027,6 +975,21 @@ function renderParticipant(){
         `).join('')}
       </div>
     ` : ''}
+    ${ptab==='pagar' ? `
+      <div class="card">
+        <h3>🏦 Pagar al banco</h3>
+        <p class="hint" style="margin-top:-4px;">Usa esto para pagar multas, apuestas de la dinámica, o cualquier cargo que el facilitador indique. Se descuenta de tu saldo al instante.</p>
+        <div class="field" style="margin-bottom:10px;">
+          <label>Monto a pagar</label>
+          <input type="number" id="pay-amount-p" min="1" max="${p.balance}" placeholder="0">
+        </div>
+        <div class="field" style="margin-bottom:14px;">
+          <label>Motivo (opcional)</label>
+          <input type="text" id="pay-note-p" placeholder="Ej. Apuesta ronda 2">
+        </div>
+        <button class="btn-viper" id="pay-go-p" style="width:100%;">Confirmar pago</button>
+      </div>
+    ` : ''}
     ${ptab==='historial' ? `
       <div class="card">
         <h3>📋 Tus movimientos recientes</h3>
@@ -1044,12 +1007,22 @@ function attachParticipantEvents(){
   });
   document.querySelectorAll('[data-buy]').forEach(btn=>{
     btn.onclick = ()=>{
-      if(!confirm('¿Confirmar canje por '+fmt(getItem(parseInt(btn.dataset.buy)).cost)+'?')) return;
-      fsRedeem(selectedParticipantId, parseInt(btn.dataset.buy));
+      const itemId = parseInt(btn.dataset.buy);
+      showConfirm('¿Confirmar canje por '+fmt(getItem(itemId).cost)+'?', ()=>{
+        fsRedeem(selectedParticipantId, itemId);
+      });
     };
   });
+  const payGoP = document.getElementById('pay-go-p');
+  if(payGoP) payGoP.onclick = ()=>{
+    const amount = parseFloat(document.getElementById('pay-amount-p').value);
+    const note = document.getElementById('pay-note-p').value;
+    if(!(amount>0)) return showToast('Ingresa un monto válido.');
+    showConfirm('¿Confirmar pago de '+fmt(amount)+' al banco'+(note?' · '+note:'')+'?', ()=>{
+      fsPayment(selectedParticipantId, amount, note);
+    });
+  };
 }
 </script>
-
-
-</body></html>
+</body>
+</html>
